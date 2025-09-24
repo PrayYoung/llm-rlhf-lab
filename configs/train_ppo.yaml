@@ -1,0 +1,43 @@
+seed: 42
+
+data:
+  prompts_path: "data/processed/hhrlhf_prompts.jsonl"
+  shuffle: true
+  num_proc: 4
+  sample_size: null
+
+ppo:
+  batch_size: 32
+  mini_batch_size: 4
+  ppo_epochs: 4
+  target_kl: 0.1
+  kl_penalty: "kl"
+  gamma: 1.0
+  lam: 0.95
+  cliprange: 0.2
+  vf_coef: 1.0
+  vf_clip_param: 0.2
+  init_kl_coef: 0.1
+  adap_kl_ctrl: true
+  whiten_rewards: false
+  seed: 42
+
+generation:
+  max_new_tokens: 256
+  min_new_tokens: 8
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 50
+  repetition_penalty: 1.1
+  do_sample: true
+  pad_token_id: null
+
+training:
+  output_dir: "runs/ppo_ckpt"
+  gradient_accumulation_steps: 1
+  logging_steps: 10
+  save_steps: 500
+  eval_sample_size: 64
+  sample_batch_size: 4
+  bf16: true
+  push_to_hub: false
